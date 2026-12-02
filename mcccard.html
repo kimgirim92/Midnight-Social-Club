@@ -9,11 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+KR:wght@400;600;700&family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #090a0d;
       --bg-card: #12151c;
       --gold: #d4af63;
       --gold-light: #f1dfb6;
-      --burgundy: #8a2c3b;
       --text-white: #f5f5f3;
       --text-dim: #aeb6c4;
       --border-gold: rgba(212, 175, 99, 0.35);
@@ -74,11 +72,6 @@
       opacity: 0.34;
       filter: contrast(1.08) saturate(0.9);
       z-index: 0;
-      transition: transform 0.6s ease;
-    }
-
-    .slide-card:hover .bg-layer {
-      transform: scale(1.03);
     }
 
     .overlay-gradient {
@@ -294,13 +287,12 @@
 <body>
 
   <div class="story-header">
-    <span>🎬 MIDNIGHT CINEMA CLUB</span>
+    <span>MIDNIGHT CINEMA CLUB</span>
     <span>PANGYO · GANGNAM</span>
   </div>
 
   <div class="feed-wrapper">
 
-    <!-- SCENE 01: 오프닝 & 후킹 -->
     <article class="slide-card">
       <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80');"></div>
       <div class="overlay-gradient"></div>
@@ -325,7 +317,6 @@
       </div>
     </article>
 
-    <!-- SCENE 02: 공감 & 문제 제기 -->
     <article class="slide-card">
       <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');"></div>
       <div class="overlay-gradient"></div>
@@ -348,7 +339,6 @@
       </div>
     </article>
 
-    <!-- SCENE 03: 블라인드 콘셉트 & 제작된 타임테이블 이미지 활용 -->
     <article class="slide-card">
       <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80');"></div>
       <div class="overlay-gradient"></div>
@@ -362,24 +352,26 @@
           <div class="summary-box" style="margin-top: 16px;">
             <div class="summary-row">
               <span>19:30 ~ 19:40</span>
-              <span>체크인 & 블라인드 규칙 안내</span>
+              <span>체크인 &amp; 블라인드 규칙 안내</span>
             </div>
             <div class="summary-row">
               <span>19:40 ~ 20:40</span>
-              <span>1부: 1:1 블라인드 로테이션 (15분×4R)</span>
+              <span>1부: 1:1 블라인드 로테이션</span>
             </div>
             <div class="summary-row">
               <span>20:40 ~ 20:55</span>
-              <span>브레이크 티타임 & 2부 프로필 오픈</span>
+              <span>브레이크 티타임 &amp; 2부 프로필 오픈</span>
             </div>
             <div class="summary-row">
               <span>20:55 ~ 21:25</span>
-              <span>2부: 심화 토크 & 시크릿 매칭 투표</span>
+              <span>2부: 심화 토크 &amp; 시크릿 매칭 투표</span>
             </div>
           </div>
+        </div>
+        <div class="page-num">03 / 06</div>
+      </div>
     </article>
 
-    <!-- SCENE 04: 로맨스 명대사 대화카드 -->
     <article class="slide-card">
       <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80');"></div>
       <div class="overlay-gradient"></div>
@@ -392,19 +384,19 @@
           </p>
           <div class="asset-frame">
             <img src="MCC_question card.png" alt="미드나잇 시네마 클럽 로맨스 대화카드" />
-            <div class="asset-caption">▲ 실제 테이블에 비치되는 로맨스 영화 명대사 & 가치관 질문카드</div>
+            <div class="asset-caption">▲ 실제 테이블에 비치되는 로맨스 영화 명대사 &amp; 가치관 질문카드</div>
           </div>
+        </div>
         <div class="page-num">04 / 06</div>
       </div>
     </article>
 
-    <!-- SCENE 05: 신원 인증 & 시크릿 매칭 신뢰 장치 -->
     <article class="slide-card">
       <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80');"></div>
       <div class="overlay-gradient"></div>
       <div class="slide-content">
         <div>
-          <div class="scene-tag">SCENE 05 · SAFE & SECRET</div>
+          <div class="scene-tag">SCENE 05 · SAFE &amp; SECRET</div>
           <h2 class="serif-title" style="margin-top: 20px;">검증된 27~35세 직장인만,<br>매칭 결과는 오직 둘에게만</h2>
           <div class="trust-grid">
             <div class="trust-item">
@@ -430,7 +422,6 @@
       </div>
     </article>
 
-    <!-- SCENE 06: 모집 개요 요약 & 참가 신청 CTA -->
     <article class="slide-card">
       <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80');"></div>
       <div class="overlay-gradient"></div>
@@ -463,8 +454,8 @@
         </div>
 
         <div class="cta-group">
-          <a href="#GOOGLE_FORM_URL" class="btn-primary" target="_blank">🎬 블라인드 로테이션 소개팅 신청하기</a>
-          <a href="#OPEN_CHAT_URL" class="btn-secondary" target="_blank">💬 1:1 오픈채팅 신원 인증 및 문의하기</a>
+          <a href="#GOOGLE_FORM_URL" class="btn-primary" target="_blank">블라인드 로테이션 소개팅 신청하기</a>
+          <a href="#OPEN_CHAT_URL" class="btn-secondary" target="_blank">1:1 오픈채팅 신원 인증 및 문의하기</a>
           <div class="page-num">06 / 06 · MIDNIGHT CINEMA CLUB</div>
         </div>
       </div>
