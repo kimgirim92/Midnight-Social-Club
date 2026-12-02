@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIDNIGHT CINEMA CLUB | 사업 및 운영계획서 (동업자 공유용)</title>
+  <style>
+    :root {
+      --bg-dark: #101216;
+      --bg-card: #faf8f4;
+      --bg-light: #f4f2ec;
+      --gold: #c8a45d;
+      --gold-soft: #ead6a6;
+      --burgundy: #7a2e3a;
+      --text-main: #1d2229;
+      --text-muted: #5c6470;
+      --border: #dfd9cc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d0f13 0%, #1b1f28 100%);
+      color: #ffffff;
+      padding: 48px 42px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+
+    header p.subtitle {
+      font-size: 15px;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .meta-item span {
+      display: block;
+      color: #94a3b8;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .meta-item strong { color: #ffffff; font-weight: 600; }
+
+    main { padding: 38px 42px; }
+
+    section { margin-bottom: 46px; }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bg-dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 .num {
+      background: var(--bg-dark);
+      color: var(--gold);
+      font-size: 13px;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      color: #272c35;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .card h4 {
+      font-size: 14px;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .card li { margin-bottom: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #191d26;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td { background-color: #fcfbf8; }
+
+    .highlight-row td {
+      background-color: #f3ede0 !important;
+      font-weight: 600;
+    }
+
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    .floorplan {
+      background: #171a21;
+      color: #e5e7eb;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 12px;
+    }
+
+    .floorplan-title {
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .room-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 16px;
+      border: 2px dashed #475569;
+      padding: 18px;
+      border-radius: 8px;
+    }
+
+    .zone-host {
+      background: #232833;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .zone-tables {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .table-box {
+      background: #21252f;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .table-box strong {
+      display: block;
+      color: var(--gold-soft);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .table-box span { font-size: 12px; color: #cbd5e1; }
+
+    .script-box {
+      background: #faf8f3;
+      border-left: 4px solid var(--gold);
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .script-box .cue {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 5px;
+    }
+
+    .script-box p {
+      font-size: 13.5px;
+      color: #1e293b;
+      white-space: pre-line;
+    }
+
+    .asset-status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .asset-pending {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    footer {
+      background: #efece4;
+      padding: 20px 42px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .room-layout, .zone-tables { grid-template-columns: 1fr; }
+      main, header { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">BUSINESS & OPERATION PLAN · PARTNER VERSION</div>
+      <h1>MIDNIGHT CINEMA CLUB</h1>
+      <p class="subtitle">판교·강남 퇴근 후, 직업·나이 블라인드 & 로맨스 영화 취향 기반 4:4 진중한 로테이션 소개팅</p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>핵심 타깃</span>
+          <strong>27~34세 직장인 (남 4 : 여 4)</strong>
+        </div>
+        <div class="meta-item">
+          <span>대관 후보 (안)</span>
+          <strong>파티앤스터디 판교점 14인실 (19~22시)</strong>
+        </div>
+        <div class="meta-item">
+          <span>진행 포맷</span>
+          <strong>비음주 · 15분×4R 블라인드 + 2부 오픈</strong>
+        </div>
+        <div class="meta-item">
+          <span>정산 원칙</span>
+          <strong>정규화·인원 확대 시점 추후 협의 확정</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 01. 개요 및 확장 로드맵 -->
+      <section>
+        <h2><span class="num">01</span> 행사 개요, 기획 목적 및 확장 로드맵</h2>
+        <div class="info-grid">
+          <div class="card">
+            <h4>기획 배경 및 차별화</h4>
+            <ul>
+              <li>대형 파티형·주류 중심 소개팅의 피로도를 느끼는 <strong>비음주·내향인(I)·진지한 관계 지향 직장인</strong> 타깃</li>
+              <li>스펙(직업·나이) 탐색에 앞서 <strong>인생 영화와 대화 템포</strong>로 먼저 호흡을 맞추는 블라인드 구조</li>
+              <li>평일 퇴근 직후 판교·강남 생활권 이동 부담을 줄인 3시간 내외 완결형 포맷</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>단계별 확장 로드맵</h4>
+            <ul>
+              <li><strong>1단계 (파일럿 검증):</strong> 3:3~4:4 테스트 운영으로 현장 동선·만족도·매칭률 검증</li>
+              <li><strong>2단계 (정기화·확장):</strong> 판교·강남 권역 정기 운영 및 테마별 라인업 확장</li>
+              <li><strong>3단계 (자산화):</strong> 다회용 카드·폼 자동화·매칭 템플릿 표준화로 운영 효율 극대화</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. 동업 파트너 협업 및 정산 원칙 -->
+      <section>
+        <h2><span class="num">02</span> 동업 협업 구조 및 수익 정산 원칙</h2>
+        <div class="info-grid">
+          <div class="card">
+            <h4>운영진 역할 분담 (초안)</h4>
+            <ul>
+              <li><strong>기획·진행 총괄:</strong> 공간 대관 세팅, 타임키핑·현장 스크립트 진행, 폼 응답·매칭 집계</li>
+              <li><strong>모객·브랜딩·케어:</strong> 모집 채널 홍보, 1:1 오픈채팅 신원 인증 안내, 음료·다과 준비 및 현장 케어</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>수익 정산 및 배분 원칙</h4>
+            <ul>
+              <li>현재 동업 파트너 정규화 이전 단계이므로 <strong>고정 수익 배분 비율은 확정하지 않고 추후 협의</strong></li>
+              <li>향후 <strong>수익이 안정적으로 발생하고 신청 인원이 확대되는 시점</strong>에 실제 운영 기여도와 역할 비중을 반영해 정산 비율을 별도 합의</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. 타임테이블 -->
+      <section>
+        <h2><span class="num">03</span> 전체 타임테이블 (대관 3시간 / 180분 기준)</h2>
+        <p style="font-size:13px; color:#5c6470; margin-bottom:8px;">* 준비 20분 + 본행사 135분 + 정리 25분 구성 (4:4 기준, 1인당 15분 × 4라운드)</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">시간</th>
+              <th style="width:22%;">구간 / 식순</th>
+              <th style="width:9%;">소요</th>
+              <th>세부 진행 내용 및 운영진 액션</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>19:00 ~ 19:20</td>
+              <td>준비 및 공간 세팅</td>
+              <td>20분</td>
+              <td>테이블 4개(A·B·C·D) 분리 배치, 대화카드·프로필 세팅, 음료/다과 준비, 조명·BGM 체크</td>
+            </tr>
+            <tr>
+              <td>19:20 ~ 19:30</td>
+              <td>입장 및 체크인</td>
+              <td>10분</td>
+              <td>명함·재직 인증 확인, 1부 블라인드 명찰(닉네임·취향 키워드·인생영화) 배부, 착석 안내</td>
+            </tr>
+            <tr>
+              <td>19:30 ~ 19:40</td>
+              <td>오프닝 및 규칙 안내</td>
+              <td>10분</td>
+              <td>모임 취지 소개, 블라인드 규칙(나이·직업 비공개), 자리 이동 동선, 대화카드 사용법 안내</td>
+            </tr>
+            <tr>
+              <td>19:40 ~ 20:40</td>
+              <td><strong>1부: 1:1 블라인드 토크</strong></td>
+              <td>60분</td>
+              <td><strong>15분 × 4라운드</strong> (1R 19:40 / 2R 19:55 / 3R 20:10 / 4R 20:25). 종료 2분 전 차임벨 후 남성 시계방향 이동</td>
+            </tr>
+            <tr>
+              <td>20:40 ~ 20:55</td>
+              <td>브레이크 & 프로필 오픈</td>
+              <td>15분</td>
+              <td>화장실·휴식 및 음료/다과 리필, <strong>2부 오픈 프로필(출생연도·직군)</strong> 배부</td>
+            </tr>
+            <tr>
+              <td>20:55 ~ 21:15</td>
+              <td><strong>2부: 심화/자유 토크</strong></td>
+              <td>20분</td>
+              <td>프로필 공개 후 라이프스타일·연애관 대화 (1인당 5분씩 4회 순환 또는 2:2 그룹 토크 2타임)</td>
+            </tr>
+            <tr>
+              <td>21:15 ~ 21:25</td>
+              <td>시크릿 투표 및 순차 퇴장</td>
+              <td>10분</td>
+              <td>호감 1~2순위 제출 → 남성 먼저 퇴장 → 3~5분 뒤 여성 퇴장(귀가 동선 분리)</td>
+            </tr>
+            <tr>
+              <td>21:25 ~ 21:35</td>
+              <td>투표 집계 및 결과 발송</td>
+              <td>10분</td>
+              <td>쌍방 매칭 여부 교차 확인 후 매칭 커플에게 개별 연락처 발송</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>21:35 ~ 22:00</td>
+              <td>정리 및 퇴실 마감</td>
+              <td>25분</td>
+              <td>다회용 대화카드 회수, 분리수거, 테이블 원상복구, 퇴실 인증 후 22:00 이전 완전 퇴실</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 04. 예산안 -->
+      <section>
+        <h2><span class="num">04</span> 예산 및 수익 시뮬레이션 (4:4 기준)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>항목</th>
+              <th>세부 산출 내역</th>
+              <th class="text-right">금액</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2"><strong>매출</strong><br>(총 8명)</td>
+              <td>남성 참가비 (4명)</td>
+              <td>1인당 40,000원 × 4명 (사전 선입금)</td>
+              <td class="text-right">160,000원</td>
+            </tr>
+            <tr>
+              <td>여성 참가비 (4명)</td>
+              <td>1인당 30,000원 × 4명 (사전 선입금)</td>
+              <td class="text-right">120,000원</td>
+            </tr>
+            <tr class="highlight-row">
+              <td colspan="3">총 예상 매출 (A)</td>
+              <td class="text-right">280,000원</td>
+            </tr>
+            <tr>
+              <td rowspan="4"><strong>변동비</strong><br>(회당 지출)</td>
+              <td>공간 대관료</td>
+              <td>파티앤스터디 판교점 14인실 (19:00~22:00, 3시간)</td>
+              <td class="text-right">120,000원</td>
+            </tr>
+            <tr>
+              <td>음료 및 티 케이터링</td>
+              <td>디카페인 티백, 생수 500ml(10병), 논알코올 음료</td>
+              <td class="text-right">20,000원</td>
+            </tr>
+            <tr>
+              <td>핑거푸드 다과</td>
+              <td>구움과자(휘낭시에·마들렌 10개), 개별 포장 다과</td>
+              <td class="text-right">25,000원</td>
+            </tr>
+            <tr>
+              <td>운영 소모품</td>
+              <td>티컵/종이컵, 냅킨, 물티슈, 볼펜, 번호표 출력</td>
+              <td class="text-right">10,000원</td>
+            </tr>
+            <tr class="highlight-row">
+              <td colspan="3">회당 총 지출 (B)</td>
+              <td class="text-right">175,000원</td>
+            </tr>
+            <tr class="highlight-row">
+              <td colspan="3" style="color:#7a2e3a;">회당 예상 순수익 (A - B) *(초기 다회용 카드 제작비 별도)*</td>
+              <td class="text-right" style="color:#7a2e3a;">+105,000원</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 05. 현장 배치도 및 준비물 -->
+      <section>
+        <h2><span class="num">05</span> 현장 배치도 및 준비물</h2>
+        <div class="floorplan">
+          <div class="floorplan-title">[출입구] ─────────── 파티앤스터디 판교점 14인실 내부 배치 ─────────── [조명/BGM]</div>
+          <div class="room-layout">
+            <div class="zone-host">
+              <div>
+                <strong style="color:#ead6a6;">운영진 데스크 & 케이터링 존</strong><br><br>
+                • 신분 확인 및 명찰 배부<br>
+                • 온수기 / 티백 / 다과 리필 구역<br>
+                • 타이머 알림 및 BGM 볼륨 제어<br>
+                • 2부 오픈 프로필 보관
+              </div>
+              <div style="font-size:11px; color:#94a3b8; margin-top:12px;">
+                * 1:1 대화 중 개입 최소화
+              </div>
+            </div>
+            <div class="zone-tables">
+              <div class="table-box">
+                <strong>TABLE A</strong>
+                <span>여성 1 (고정석) ↔ 남성 1</span><br>
+                <span>대화카드 20장 · 티코스터 · 펜</span>
+              </div>
+              <div class="table-box">
+                <strong>TABLE B</strong>
+                <span>여성 2 (고정석) ↔ 남성 2</span><br>
+                <span>대화카드 20장 · 티코스터 · 펜</span>
+              </div>
+              <div class="table-box">
+                <strong>TABLE C</strong>
+                <span>여성 3 (고정석) ↔ 남성 3</span><br>
+                <span>대화카드 20장 · 티코스터 · 펜</span>
+              </div>
+              <div class="table-box">
+                <strong>TABLE D</strong>
+                <span>여성 4 (고정석) ↔ 남성 4</span><br>
+                <span>대화카드 20장 · 티코스터 · 펜</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:12px; color:#cbd5e1; margin-top:12px; text-align:center;">
+            🔄 로테이션 동선: 여성 고정석 유지 / 남성 참가자만 라운드마다 <strong>A → B → C → D → A</strong> 시계 방향 이동
+          </p>
+        </div>
+
+        <h3>필수 준비물 요약</h3>
+        <div class="info-grid">
+          <div class="card">
+            <h4>대화·진행 자산</h4>
+            <ul>
+              <li>다회용 로맨스 영화 명대사 카드 20종 × 4테이블 (총 80장 권장)</li>
+              <li>1부 블라인드 명찰(8개) 및 2부 오픈 프로필 시트(8장)</li>
+              <li>테이블 번호표(A·B·C·D), 시크릿 투표 안내, 볼펜·메모지</li>
+              <li>차임벨 타이머 및 잔잔한 영화 OST 플레이리스트</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>케이터링·위생·정리 비품</h4>
+            <ul>
+              <li>디카페인 티백, 생수(500ml), 논알코올 음료</li>
+              <li>구움과자 및 개별 포장 다과, 티컵/종이컵</li>
+              <li>냅킨, 물티슈, 쓰레기봉투, 명함·재직 인증 대조표</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. 다회용 대화카드 20종 최종 리스트 -->
+      <section>
+        <h2><span class="num">06</span> 다회용 대화카드 20종 최종 질문 세트</h2>
+        <p style="font-size:13px; color:#5c6470; margin-bottom:8px;">카드 구성 규격: 상단 로고 → “로맨스 영화 명대사” → (- 영화 제목 -) → 본문 질문 → 하단 (카테고리)</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:6%;">No.</th>
+              <th style="width:30%;">로맨스 영화 명대사</th>
+              <th style="width:18%;">영화 제목</th>
+              <th style="width:31%;">본문 질문</th>
+              <th style="width:15%;">카테고리</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>“나한테는 네가 완벽해.”</td><td>(- 러브 액츄얼리 -)</td><td>오늘 이 자리에 오기 전, 가장 설레거나 신경 썼던 포인트가 있나요?</td><td>(아이스브레이킹)</td></tr>
+            <tr><td>02</td><td>“당신과 함께라면 그 어떤 날도 평범하지 않아요.”</td><td>(- 미드나잇 인 파리 -)</td><td>바쁜 평일을 보내고 주말이 왔을 때, 나만의 에너지를 채우는 루틴은?</td><td>(아이스브레이킹)</td></tr>
+            <tr><td>03</td><td>“인생은 초콜릿 상자와 같은 거야. 무엇을 집을지 아무도 모르지.”</td><td>(- 포레스트 검프 -)</td><td>최근에 시간 가는 줄 모르고 몰입해서 본 영화, 책, 혹은 취미가 있나요?</td><td>(아이스브레이킹)</td></tr>
+            <tr><td>04</td><td>“우리의 시간은 지금부터 시작이야.”</td><td>(- 비포 선라이즈 -)</td><td>가장 좋아하는 계절은 언제인가요? (그 계절에 꼭 가고 싶은 장소는?)</td><td>(아이스브레이킹)</td></tr>
+            <tr><td>05</td><td>“그냥 네가 좋아. 지금 모습 그대로.”</td><td>(- 어바웃 타임 -)</td><td>내가 생각하는 ‘결이 잘 맞는 사람’의 기준은 무엇인가요?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>06</td><td>“네가 좋아하는 걸 나도 좋아하게 됐어.”</td><td>(- 나의 소녀시대 -)</td><td>요즘 소소하게 돈이나 시간을 아끼지 않고 투자하는 분야가 있나요?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>07</td><td>“여행은 언제나 돈의 문제가 아니라 용기의 문제다.”</td><td>(- 월터의 상상은 현실이 된다 -)</td><td>여행 스타일은 철저한 계획형인가요, 즉흥형인가요?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>08</td><td>“사람은 누구나 자기만의 속도가 있는 법이야.”</td><td>(- 리틀 포레스트 -)</td><td>퇴근 후 저녁 시간을 연인과 함께 보낸다면, 어떤 데이트가 이상적일까요?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>09</td><td>“어쩌면 우리는 서로를 알아보기 위해 여기까지 왔을지도 몰라.”</td><td>(- 라라랜드 -)</td><td>주변에서 말하는 나의 첫인상과 실제 성격의 가장 큰 반전은?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>10</td><td>“가장 빛나는 순간은 아직 오지 않았어.”</td><td>(- 비긴 어게인 -)</td><td>인생 영화 속 주인공 중, 가장 닮고 싶거나 기억에 남은 캐릭터는?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>11</td><td>“결국 중요한 건 우리가 함께 보낸 순간들이야.”</td><td>(- 시간여행자의 아내 -)</td><td>스트레스를 받거나 유독 지치는 날, 나만의 확실한 기분 전환법은?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>12</td><td>“사랑은 서로 같은 곳을 바라보는 거야.”</td><td>(- 업 -)</td><td>일과 삶의 균형에서 지금 나에게 가장 중요한 우선순위는 무엇인가요?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>13</td><td>“네가 웃을 때면 세상 모든 게 괜찮아지는 기분이 들어.”</td><td>(- 500일의 썸머 -)</td><td>상대방의 어떤 사소한 행동이나 습관을 볼 때 호감이 크게 올라가나요?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>14</td><td>“우연이 반복되면 그건 운명이 되는 거야.”</td><td>(- 세렌디피티 -)</td><td>살면서 ‘이 선택은 정말 잘했다’고 꼽고 싶은 결정 하나는?</td><td>(취향과 라이프스타일)</td></tr>
+            <tr><td>15</td><td>“나는 평범한 사람이에요. 하지만 한 사람만큼은 온 마음을 다해 사랑했죠.”</td><td>(- 노트북 -)</td><td>오래 가는 연애에서 가장 중요하다고 생각하는 한 가지는 무엇인가요?</td><td>(가치관과 연애관)</td></tr>
+            <tr><td>16</td><td>“우리가 서로의 다름을 이해할 때 비로소 진짜 사랑이 시작돼.”</td><td>(- 이터널 선샤인 -)</td><td>연인과 의견 차이나 갈등이 생겼을 때, 바로 푸는 편인가요 시간이 필요한가요?</td><td>(가치관과 연애관)</td></tr>
+            <tr><td>17</td><td>“사랑한다는 건 상대방의 행복을 내 행복보다 먼저 생각하는 거야.”</td><td>(- 겨울왕국 -)</td><td>연애할 때 연락 빈도나 혼자만의 시간은 어느 정도가 가장 편안한가요?</td><td>(가치관과 연애관)</td></tr>
+            <tr><td>18</td><td>“당신과 함께 늙어가는 것, 그게 내 유일한 꿈이에요.”</td><td>(- P.S. 아이 러브 유 -)</td><td>3년 뒤, 나는 어떤 모습으로 살고 있을 것 같나요?</td><td>(가치관과 연애관)</td></tr>
+            <tr><td>19</td><td>“말하지 않아도 느껴지는 온기가 있어.”</td><td>(- 그녀(Her) -)</td><td>연인에게 가장 듣고 싶은 칭찬이나 표현, 혹은 자주 해주는 표현은?</td><td>(가치관과 연애관)</td></tr>
+            <tr><td>20</td><td>“오늘 이 밤이 끝나도 우리의 이야기는 계속될 거야.”</td><td>(- 비포 선셋 -)</td><td>오늘 이 자리에서 가장 기대하고 온 점이나, 꼭 나누고 싶었던 이야기는?</td><td>(가치관과 연애관)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 07. 현장 운영 스크립트 -->
+      <section>
+        <h2><span class="num">07</span> 현장 운영 스크립트</h2>
+        <div class="script-box">
+          <div class="cue">1. 오프닝 및 블라인드 규칙 안내 (19:30 ~ 19:40)</div>
+          <p>"안녕하세요, 오늘 밤 여러분의 취향이 영화가 되는 시간, '미드나잇 시네마 클럽'에 오신 것을 환영합니다.
+          오늘 자리는 시끄러운 파티 대신, 술 없이 차분하게 한 분 한 분과 진중한 대화를 나누기 위해 준비했습니다.
+          1부(1시간) 동안은 나이·직업·회사명을 묻지 않는 블라인드 규칙으로 진행되며, 1인당 15분씩 4라운드 동안 대화합니다. 종료 2분 전 차임벨이 울리면 마무리해 주시고, 이동 신호에 맞춰 남성분들만 시계 방향으로 한 테이블씩 이동해 주세요. 테이블 위 대화카드를 뽑으며 1라운드 시작하겠습니다."</p>
+        </div>
+        <div class="script-box">
+          <div class="cue">2. 라운드 전환 멘트 (19:55 / 20:10 / 20:25)</div>
+          <p>"[13분 경과 차임벨] 마무리 이야기 나누실 시간 2분 남았습니다.
+          [15분 경과 차임벨] 해당 라운드 종료되었습니다. 여성분들은 자리에 그대로 계셔주시고, 남성분들께서는 음료와 소지품을 챙겨 시계 방향 옆 테이블로 이동해 주세요. 자리 정돈되시면 다음 라운드 이어가겠습니다."</p>
+        </div>
+        <div class="script-box">
+          <div class="cue">3. 브레이크 및 2부 프로필 오픈 안내 (20:40 ~ 20:55)</div>
+          <p>"1부 블라인드 로테이션이 모두 끝났습니다. 15분간 휴식 및 다과·음료 리필 시간을 가지시면서, 전달해 드리는 2부 오픈 프로필(출생연도·직군)을 확인해 주세요. 20시 55분에 2부 심화 토크로 다시 모이겠습니다."</p>
+        </div>
+        <div class="script-box">
+          <div class="cue">4. 시크릿 매칭 투표 및 순차 퇴장 안내 (21:15 ~ 21:25)</div>
+          <p>"오늘 모든 대화 시간이 마무리되었습니다. 안내된 투표 폼으로 호감 1~2순위를 제출해 주세요. 매칭 결과는 현장에서 공개하지 않고, 쌍방 매칭된 커플에게만 개별 연락처로 전달해 드립니다. 귀가 동선이 겹치지 않도록 남성분들부터 먼저 퇴장하시고, 3분 뒤 여성분들 퇴장 안내 도와드리겠습니다. 함께해 주셔서 감사합니다!"</p>
+        </div>
+      </section>
+
+      <!-- 08. 준비 현황 및 제작 자산 -->
+      <section style="margin-bottom: 0;">
+        <h2><span class="num">08</span> 현재 구축된 운영 자산 및 다음 단계</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>자산 / 항목</th>
+              <th>상태</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>구글 폼 참가 신청서</td>
+              <td><span class="asset-status">완료</span></td>
+              <td>개설 완료 (오픈채팅 링크·응답 시트 연동 점검)</td>
+            </tr>
+            <tr>
+              <td>카카오톡 1:1 오픈채팅방 & 커버</td>
+              <td><span class="asset-status">완료</span></td>
+              <td>1:1 방 개설 및 커버 적용 완료</td>
+            </tr>
+            <tr>
+              <td>구글 폼 테마 헤더 이미지 & 질문카드 시안</td>
+              <td><span class="asset-status">완료</span></td>
+              <td>다크·골드 무드 및 영화 명대사 카드 시안 확보</td>
+            </tr>
+            <tr>
+              <td>다회용 대화카드 20종 최종 리스트</td>
+              <td><span class="asset-status">완료</span></td>
+              <td>아이스브레이킹 4 · 취향/라이프스타일 10 · 가치관/연애관 6</td>
+            </tr>
+            <tr>
+              <td>동업 파트너 공유용 운영계획서(본 문서)</td>
+              <td><span class="asset-status">완료</span></td>
+              <td>대관·예산·스크립트·20종 카드·추후 협의 정산 원칙 반영</td>
+            </tr>
+            <tr>
+              <td>카드뉴스 형식 홍보 HTML</td>
+              <td><span class="asset-pending">예정</span></td>
+              <td>분량이 짧고 컨셉 이해 및 참여를 유도하는 카드뉴스 시안 제작 예정</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      MIDNIGHT CINEMA CLUB — 사업 및 운영계획서 (2026)
+    </footer>
+  </div>
+</body>
+</html>

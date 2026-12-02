@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIDNIGHT CINEMA CLUB | 판교·강남 블라인드 로테이션 소개팅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+KR:wght@400;600;700&family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #090a0d;
+      --bg-card: #12151c;
+      --gold: #d4af63;
+      --gold-light: #f1dfb6;
+      --burgundy: #8a2c3b;
+      --text-white: #f5f5f3;
+      --text-dim: #aeb6c4;
+      --border-gold: rgba(212, 175, 99, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #050608;
+      color: var(--text-white);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 12px 60px;
+    }
+
+    .story-header {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px 16px;
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .feed-wrapper {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .slide-card {
+      position: relative;
+      width: 100%;
+      min-height: 580px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.34;
+      filter: contrast(1.08) saturate(0.9);
+      z-index: 0;
+      transition: transform 0.6s ease;
+    }
+
+    .slide-card:hover .bg-layer {
+      transform: scale(1.03);
+    }
+
+    .overlay-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 10, 13, 0.72) 0%,
+        rgba(9, 10, 13, 0.48) 45%,
+        rgba(9, 10, 13, 0.94) 100%
+      );
+      z-index: 1;
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      padding: 32px 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .scene-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      background: rgba(18, 21, 28, 0.75);
+      padding: 5px 12px;
+      border-radius: 20px;
+      width: fit-content;
+    }
+
+    .serif-title {
+      font-family: "Noto Serif KR", serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--gold-light);
+      letter-spacing: -0.4px;
+      margin-bottom: 14px;
+    }
+
+    .quote-box {
+      font-family: "Noto Serif KR", serif;
+      font-size: 15px;
+      color: #e9dec4;
+      border-left: 2px solid var(--gold);
+      padding-left: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .quote-box small {
+      display: block;
+      font-family: "Pretendard", sans-serif;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .body-copy {
+      font-size: 14.5px;
+      color: #e2e6ee;
+      font-weight: 300;
+      word-break: keep-all;
+    }
+
+    .body-copy strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .asset-frame {
+      margin: 16px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: #0d0f14;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .asset-frame img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .asset-caption {
+      font-size: 11.5px;
+      color: var(--gold);
+      text-align: center;
+      padding: 7px 10px;
+      background: rgba(18, 21, 28, 0.95);
+    }
+
+    .pain-list {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pain-list li {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: #dce1ea;
+    }
+
+    .pain-list li span {
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .trust-item {
+      background: rgba(18, 21, 28, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+
+    .trust-item h4 {
+      font-size: 14px;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .trust-item p {
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    .summary-box {
+      background: rgba(15, 18, 24, 0.9);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row span:first-child { color: var(--text-dim); }
+    .summary-row span:last-child { color: #fff; font-weight: 600; text-align: right; }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #d4af63 0%, #b38b3f 100%);
+      color: #0d0f13;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(212, 175, 99, 0.35);
+    }
+
+    .btn-secondary {
+      display: block;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .page-num {
+      text-align: right;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      color: rgba(212, 175, 99, 0.7);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="story-header">
+    <span>🎬 MIDNIGHT CINEMA CLUB</span>
+    <span>PANGYO · GANGNAM</span>
+  </div>
+
+  <div class="feed-wrapper">
+
+    <!-- SCENE 01: 오프닝 & 후킹 -->
+    <article class="slide-card">
+      <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="overlay-gradient"></div>
+      <div class="slide-content">
+        <div>
+          <div class="scene-tag">SCENE 01 · OPENING</div>
+          <div style="margin-top: 26px;">
+            <p style="font-size: 13px; color: var(--gold); letter-spacing: 1px; margin-bottom: 8px;">판교·강남 직장인 블라인드 로테이션 소개팅</p>
+            <h1 class="serif-title">스펙보다 먼저,<br>당신의 ‘영화 취향’과<br>대화 온도를 만나는 밤</h1>
+          </div>
+          <div class="quote-box">
+            “우리의 시간은 지금부터 시작이야.”
+            <small>— 영화 〈비포 선라이즈〉 중에서</small>
+          </div>
+        </div>
+        <div>
+          <p class="body-copy">
+            퇴근 후 시끄러운 술자리 대신, 은은한 조명과 영화 OST가 흐르는 프라이빗 라운지에서 <strong>소규모 1:1 로테이션 소개팅</strong>을 진행합니다.
+          </p>
+          <div class="page-num">01 / 06</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SCENE 02: 공감 & 문제 제기 -->
+    <article class="slide-card">
+      <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="overlay-gradient"></div>
+      <div class="slide-content">
+        <div>
+          <div class="scene-tag">SCENE 02 · WHY WE MEET</div>
+          <h2 class="serif-title" style="margin-top: 22px;">이런 소개팅에<br>지치셨다면 잘 오셨습니다</h2>
+          <ul class="pain-list">
+            <li><span>✕</span> 자기소개 몇 분 만에 끝나는 <strong>면접 같은 조건 탐색</strong></li>
+            <li><span>✕</span> 술기운에 떠밀려 누구와 무슨 말을 했는지도 모를 <strong>대규모 파티</strong></li>
+            <li><span>✕</span> 내향인(I)이라 다수 앞에서 말 꺼내기가 부담스러웠던 자리</li>
+          </ul>
+        </div>
+        <div>
+          <p class="body-copy">
+            <strong>MIDNIGHT CINEMA CLUB</strong>은 술 없이 따뜻한 디카페인 티와 구움과자를 곁들이며, 한 분 한 분과 차분하게 1:1 대화를 나눕니다.
+          </p>
+          <div class="page-num">02 / 06</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SCENE 03: 블라인드 콘셉트 & 제작된 타임테이블 이미지 활용 -->
+    <article class="slide-card">
+      <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="overlay-gradient"></div>
+      <div class="slide-content">
+        <div>
+          <div class="scene-tag">SCENE 03 · BLIND STORY</div>
+          <h2 class="serif-title" style="margin-top: 20px;">1부는 나이와 직업을 가린<br>‘블라인드 토크’로 시작합니다</h2>
+          <p class="body-copy">
+            편견 없이 대화 코드와 첫인상의 설렘에 집중할 수 있도록, 1부 1:1 로테이션 동안은 <strong>닉네임과 인생 영화</strong>만으로 대화하고 2부 티타임에 프로필이 공개됩니다.
+          </p>
+          <div class="asset-frame">
+            <img src="watermarked_img_11475054571496745981.png" alt="미드나잇 시네마 클럽 타임테이블" />
+            <div class="asset-caption">▲ 1부 블라인드 로테이션부터 2부 프로필 오픈까지 이어지는 시네마 타임라인</div>
+          </div>
+        </div>
+        <div class="page-num">03 / 06</div>
+      </div>
+    </article>
+
+    <!-- SCENE 04: 로맨스 명대사 대화카드 -->
+    <article class="slide-card">
+      <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="overlay-gradient"></div>
+      <div class="slide-content">
+        <div>
+          <div class="scene-tag">SCENE 04 · CONVERSATION CARD</div>
+          <h2 class="serif-title" style="margin-top: 20px;">어색한 침묵 대신,<br>영화 명대사가 대화를 엽니다</h2>
+          <p class="body-copy">
+            무슨 말을 해야 할지 고민하지 않으셔도 됩니다. 테이블 위에 놓인 <strong>로맨스 영화 명대사 카드</strong>가 가벼운 아이스브레이킹부터 연애관까지 자연스럽게 이끌어줍니다.
+          </p>
+          <div class="asset-frame">
+            <img src="watermarked_img_3876687070182786646.png" alt="미드나잇 시네마 클럽 로맨스 대화카드" />
+            <div class="asset-caption">▲ 실제 테이블에 비치되는 로맨스 영화 명대사 & 가치관 질문카드</div>
+          </div>
+        </div>
+        <div class="page-num">04 / 06</div>
+      </div>
+    </article>
+
+    <!-- SCENE 05: 신원 인증 & 시크릿 매칭 신뢰 장치 -->
+    <article class="slide-card">
+      <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="overlay-gradient"></div>
+      <div class="slide-content">
+        <div>
+          <div class="scene-tag">SCENE 05 · SAFE & SECRET</div>
+          <h2 class="serif-title" style="margin-top: 20px;">검증된 27~35세 직장인만,<br>매칭 결과는 오직 둘에게만</h2>
+          <div class="trust-grid">
+            <div class="trust-item">
+              <h4>① 100% 직장인 사전 인증</h4>
+              <p>명함·사원증·재직증명서 확인을 거친 검증된 27~35세 직장인만 참여합니다.</p>
+            </div>
+            <div class="trust-item">
+              <h4>② 1:1 오픈채팅 프라이빗 안내</h4>
+              <p>단체방 노출 없이 1:1 전용 창구로 인증 및 입장 안내를 도와드립니다.</p>
+            </div>
+            <div class="trust-item">
+              <h4>③ 현장 공개 없는 시크릿 매칭</h4>
+              <p>종료 후 쌍방 호감이 일치한 커플에게만 개별 연락처를 전달합니다.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="asset-frame" style="max-height: 150px;">
+            <img src="MCC_오픈챗팅 커버.png" alt="공식 신청 인증 창구" style="object-position: center;" />
+          </div>
+          <div class="page-num">05 / 06</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SCENE 06: 모집 개요 요약 & 참가 신청 CTA -->
+    <article class="slide-card">
+      <div class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="overlay-gradient"></div>
+      <div class="slide-content">
+        <div>
+          <div class="scene-tag">SCENE 06 · CASTING CALL</div>
+          <h2 class="serif-title" style="margin-top: 20px;">오늘 밤, 당신의 이야기에<br>함께할 주인공을 기다립니다</h2>
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>모집 대상</span>
+              <span>27~35세 직장인 (소규모 성비 균형 모집)</span>
+            </div>
+            <div class="summary-row">
+              <span>진행 장소</span>
+              <span>판교역 인근 프라이빗 라운지</span>
+            </div>
+            <div class="summary-row">
+              <span>진행 시간</span>
+              <span>평일 퇴근 후 19:30 ~ 21:30</span>
+            </div>
+            <div class="summary-row">
+              <span>참가 비용</span>
+              <span>남 40,000원 / 여 30,000원 (티·다과 포함)</span>
+            </div>
+            <div class="summary-row">
+              <span>신청 절차</span>
+              <span>구글 폼 작성 → 1:1 오픈채팅 인증</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-group">
+          <a href="#GOOGLE_FORM_URL" class="btn-primary" target="_blank">🎬 블라인드 로테이션 소개팅 신청하기</a>
+          <a href="#OPEN_CHAT_URL" class="btn-secondary" target="_blank">💬 1:1 오픈채팅 신원 인증 및 문의하기</a>
+          <div class="page-num">06 / 06 · MIDNIGHT CINEMA CLUB</div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+</body>
+</html>
